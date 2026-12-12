@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Votação Oficial ED — Camisetas XXI SGM 2027 | Paróquia São Judas Tadeu</title>
+  <meta name="description" content="Votação secreta da Equipe Dirigente para escolha do modelo oficial de camiseta do XXI Encontro do Segue-me — Paróquia São Judas Tadeu (Padroeira: Nossa Senhora Aparecida)." />
+  <link rel="stylesheet" href="./estilos.css" />
+</head>
+<body>
+  <!-- Aviso automático exibido apenas enquanto a planilha ainda não foi conectada (Modo Teste Local) -->
+  <div id="avisoModoTeste" class="barra-modo-teste oculto">
+    🧪 <strong>Modo Demonstração Local:</strong> a Planilha do Google ainda não foi conectada no arquivo <code>config.js</code>. Você já pode testar toda a experiência abaixo!
+    <button id="btnResetarTesteLocal" class="botao-link-teste" type="button">Destravar meu navegador para testar outro voto</button>
+  </div>
+
+  <!-- =====================================================================
+       1. ABERTURA CRIATIVA — SEGUE-ME PARÓQUIA SÃO JUDAS TADEU & PADROEIRA
+       ===================================================================== -->
+  <header class="capa-hero">
+    <div class="capa-conteudo">
+      <div class="emblema-circular">
+        <img src="./assets/imagens/logo-bom-pastor.jpg" alt="Bom Pastor — Movimento Segue-me" />
+      </div>
+
+      <span class="selo-paroquia" id="txtParoquiaTopo">
+        ARQUIDIOCESE DE BRASÍLIA • PARÓQUIA SÃO JUDAS TADEU (TAGUATINGA)
+      </span>
+
+      <h1 id="txtTituloEncontro">XXI Encontro do Segue-me</h1>
+      <p class="subtitulo-ano">Votação Oficial da Equipe Dirigente • 2027</p>
+
+      <!-- Cartão Devocional da Padroeira do XXI Encontro -->
+      <div class="cartao-padroeira">
+        <div class="icone-coroa" aria-hidden="true">👑</div>
+        <span class="rotulo-padroeira">PADROEIRA DO NOSSO XXI ENCONTRO</span>
+        <h2 id="txtNomePadroeira">Nossa Senhora Aparecida</h2>
+        <p>
+          Querida <strong>Equipe Dirigente</strong>, sob o manto materno de <strong>Nossa Senhora Aparecida</strong>
+          e guiados pelo <strong>Bom Pastor</strong>, chegou a hora de escolhermos juntos a camiseta oficial que vestirá
+          nossa missão rumo ao XXI SGM!
+        </p>
+      </div>
+
+      <!-- 3 Pílulas explicando as regras da votação -->
+      <div class="regras-rapidas">
+        <div class="pilula-regra">
+          <span>🎨</span>
+          <div>
+            <strong>1 Modelo = 2 Cores</strong>
+            <small>Tecido 100% Poliéster</small>
+          </div>
+        </div>
+        <div class="pilula-regra">
+          <span>🤫</span>
+          <div>
+            <strong>Voto 100% Secreto</strong>
+            <small>Revelação na reunião da ED</small>
+          </div>
+        </div>
+        <div class="pilula-regra">
+          <span>☝️</span>
+          <div>
+            <strong>1 Voto por Pessoa</strong>
+            <small>Identificação pelo seu nome</small>
+          </div>
+        </div>
+      </div>
+
+      <a href="#secaoModelos" class="botao-chamada">
+        ✨ Ver os 5 Modelos e Votar ↓
+      </a>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       2. CONTEÚDO PRINCIPAL (VITRINE OU COMPROVANTE DE VOTO JÁ REALIZADO)
+       ===================================================================== -->
+  <main class="conteiner-principal">
+
+    <!-- TELA EXIBIDA QUANDO A PESSOA JÁ VOTOU NESTE APARELHO -->
+    <section id="telaJaVotou" class="cartao-comprovante oculto">
+      <div class="icone-sucesso">🙏</div>
+      <span class="etiqueta-dourada">VOTO SECRETO REGISTRADO NA URNA</span>
+      <h2>Muito obrigado pelo seu voto, <span id="nomeComprovante">Seguidor(a)</span>!</h2>
+      <p>
+        Sua escolha para a camiseta oficial do <strong>XXI Encontro do Segue-me</strong>
+        (Paróquia São Judas Tadeu) já está guardada com sigilo.
+      </p>
+      <div class="caixa-suspense">
+        <strong>🤫 Resultado em Segredo!</strong>
+        <p>Para não influenciar nenhum membro da Equipe Dirigente, o placar permanece fechado e será revelado pela Pasta de Finanças na nossa reunião!</p>
+      </div>
+      <small id="dataHoraComprovante" class="data-comprovante"></small>
+    </section>
+
+    <!-- VITRINE DOS 5 MODELOS + URNA DE VOTAÇÃO -->
+    <div id="blocoVotacaoAtiva">
+      <section id="secaoModelos" class="cabecalho-vitrine">
+        <h2>Escolha o Seu Modelo Favorito</h2>
+        <p>
+          Toque em qualquer camiseta para <strong>ampliar Frente e Costas</strong>.
+          Lembre-se: cada modelo abaixo já contempla as <strong>2 cores apresentadas</strong>!
+        </p>
+      </section>
+
+      <!-- Lista dinâmica dos 5 Modelos (gerada pelo votacao.js) -->
+      <section id="listaModelos" class="grade-modelos"></section>
+
+      <!-- URNA FINAL DE CONFIRMAÇÃO DO VOTO SECRETO -->
+      <section id="secaoUrna" class="cartao-urna">
+        <div class="urna-topo">
+          <span class="etiqueta-dourada">🗳️ URNA SECRETA • EQUIPE DIRIGENTE</span>
+          <h3>Confirmar Meu Voto Único</h3>
+          <p>Preencha seu nome e confirme o modelo escolhido. Só é permitido <strong>1 voto por pessoa</strong>.</p>
+        </div>
+
+        <form id="formVotoSecreto" class="form-urna">
+          <!-- Resumo visual do modelo clicado acima -->
+          <div id="resumoEscolhaUrna" class="resumo-escolha vazio">
+            👆 Toque em <strong>"Escolher este Modelo"</strong> em um dos 5 cartões acima primeiro.
+          </div>
+
+          <div class="campo-nome">
+            <label for="inputNomeVotante">Seu Nome e Sobrenome (Membro da ED) *</label>
+            <input
+              type="text"
+              id="inputNomeVotante"
+              required
+              minlength="4"
+              maxlength="80"
+              autocomplete="name"
+              placeholder="Ex.: Gabriel Silva  ou  Tio João Silva"
+            />
+            <small>Seu nome serve apenas para validar que cada membro da ED votou uma única vez. Ninguém mais verá em qual modelo você votou!</small>
+          </div>
+
+          <div id="mensagemErroUrna" class="alerta-erro oculto"></div>
+
+          <button type="submit" id="btnEnviarVoto" class="botao-confirmar-voto">
+            🔒 Confirmar Meu Voto Secreto
+          </button>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <!-- =====================================================================
+       3. RODAPÉ COM ACESSO DISCRETO PARA REVELAÇÃO DA PASTA DE FINANÇAS
+       ===================================================================== -->
+  <footer class="rodape-sgm">
+    <p><strong>XXI Encontro do Segue-me (2027)</strong> • Paróquia São Judas Tadeu - Taguatinga</p>
+    <p>Sob a intercessão de Nossa Senhora Aparecida</p>
+    <button id="btnAbrirRevelacao" type="button" class="botao-admin-discreto">
+      🔒 Área Finanças (Revelar Resultado na Reunião)
+    </button>
+  </footer>
+
+  <!-- Barra inferior flutuante no celular quando um modelo é selecionado -->
+  <div id="barraFlutuanteEscolha" class="barra-flutuante oculto">
+    <span id="textoBarraFlutuante">Modelo selecionado</span>
+    <a href="#secaoUrna" class="botao-ir-urna">Confirmar Nome ↓</a>
+  </div>
+
+  <!-- =====================================================================
+       MODAL DE ZOOM DAS CAMISETAS E REVELAÇÃO DO RESULTADO (COM SENHA)
+       ===================================================================== -->
+  <div id="modalOverlay" class="modal-overlay oculto" role="dialog" aria-modal="true">
+    <div class="modal-conteudo">
+      <div class="modal-topo">
+        <h3 id="modalTitulo">Visualização Ampliada</h3>
+        <button id="btnFecharModal" type="button" class="botao-fechar-modal" aria-label="Fechar">✕</button>
+      </div>
+      <div id="modalCorpo" class="modal-corpo"></div>
+    </div>
+  </div>
+
+  <script src="./config.js"></script>
+  <script src="./votacao.js"></script>
+</body>
+</html>

@@ -1,0 +1,710 @@
+/* ==========================================================================
+   ESTILOS — SITE DE VOTAÇÃO SECRETA ED (XXI SGM 2027 • SÃO JUDAS TADEU)
+   Identidade Visual Oficial Segue-me (#8A4A2A, #FFB819, #F8E9DD) + Azul Mariano
+   ========================================================================== */
+
+:root {
+  --sgm-marrom: #8A4A2A;
+  --sgm-marrom-escuro: #522813;
+  --sgm-dourado: #FFB819;
+  --sgm-dourado-escuro: #E09D07;
+  --sgm-bege: #F8E9DD;
+  --sgm-fundo: #FDF9F5;
+  --mariano-azul: #162B4D;
+  --branco: #FFFFFF;
+  --texto: #1E1B18;
+  --texto-suave: #61544C;
+  --borda: #E6D3C3;
+  --sucesso: #1D7A4C;
+  --erro: #B91C1C;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background-color: var(--sgm-fundo);
+  color: var(--texto);
+  line-height: 1.55;
+  padding-bottom: 64px;
+}
+
+.oculto {
+  display: none !important;
+}
+
+/* Barra de aviso do modo de teste local */
+.barra-modo-teste {
+  background: #FEF3C7;
+  color: #78350F;
+  border-bottom: 2px solid var(--sgm-dourado);
+  padding: 10px 16px;
+  text-align: center;
+  font-size: 0.84rem;
+}
+
+.botao-link-teste {
+  margin-left: 10px;
+  background: #78350F;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 6px;
+  padding: 4px 9px;
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   CAPA CRIATIVA (HERO)
+   ========================================================================== */
+.capa-hero {
+  background: radial-gradient(circle at top, #7A3E20 0%, var(--sgm-marrom-escuro) 68%, #36190B 100%);
+  color: var(--branco);
+  padding: 42px 20px 48px;
+  text-align: center;
+  border-bottom: 6px solid var(--sgm-dourado);
+}
+
+.capa-conteudo {
+  max-width: 820px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.emblema-circular {
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  border: 3px solid var(--sgm-dourado);
+  background: var(--sgm-bege);
+  overflow: hidden;
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.32);
+  margin-bottom: 16px;
+}
+
+.emblema-circular img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.selo-paroquia {
+  display: inline-block;
+  max-width: 100%;
+  line-height: 1.4;
+  background: rgba(255, 184, 25, 0.16);
+  border: 1px solid rgba(255, 184, 25, 0.55);
+  color: #FFE49E;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  padding: 6px 14px;
+  border-radius: 99px;
+  margin-bottom: 12px;
+}
+
+.capa-hero h1 {
+  font-size: clamp(1.75rem, 4.5vw, 2.55rem);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+}
+
+.subtitulo-ano {
+  color: var(--sgm-bege);
+  font-size: 1rem;
+  opacity: 0.92;
+  margin-top: 4px;
+  margin-bottom: 24px;
+}
+
+/* Cartão especial dedicado à Padroeira Nossa Senhora Aparecida */
+.cartao-padroeira {
+  background: linear-gradient(145deg, rgba(22, 43, 77, 0.92) 0%, rgba(16, 32, 59, 0.96) 100%);
+  border: 1.5px solid var(--sgm-dourado);
+  border-radius: 18px;
+  padding: 22px 24px;
+  max-width: 660px;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.28);
+  margin-bottom: 24px;
+}
+
+.icone-coroa {
+  font-size: 1.65rem;
+  margin-bottom: 4px;
+}
+
+.rotulo-padroeira {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: var(--sgm-dourado);
+  margin-bottom: 4px;
+}
+
+.cartao-padroeira h2 {
+  font-size: clamp(1.3rem, 3.5vw, 1.75rem);
+  color: var(--branco);
+  margin-bottom: 8px;
+}
+
+.cartao-padroeira p {
+  font-size: 0.94rem;
+  color: #E5ECF6;
+}
+
+/* 3 Pílulas de Regras */
+.regras-rapidas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 10px;
+  width: 100%;
+  max-width: 660px;
+  margin-bottom: 26px;
+}
+
+.pilula-regra {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 12px;
+  padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+}
+
+.pilula-regra span {
+  font-size: 1.35rem;
+}
+
+.pilula-regra strong {
+  display: block;
+  font-size: 0.84rem;
+  color: var(--sgm-dourado);
+}
+
+.pilula-regra small {
+  font-size: 0.76rem;
+  color: var(--sgm-bege);
+}
+
+.botao-chamada {
+  display: inline-block;
+  background: var(--sgm-dourado);
+  color: var(--sgm-marrom-escuro);
+  font-weight: 800;
+  font-size: 1rem;
+  padding: 13px 28px;
+  border-radius: 99px;
+  text-decoration: none;
+  box-shadow: 0 8px 20px rgba(255, 184, 25, 0.35);
+  transition: transform 0.16s ease, background 0.16s ease;
+}
+
+.botao-chamada:hover {
+  background: #FFC63E;
+  transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   VITRINE DOS 5 MODELOS (2 CORES LADO A LADO)
+   ========================================================================== */
+.conteiner-principal {
+  max-width: 1060px;
+  margin: 0 auto;
+  padding: 32px 16px 24px;
+}
+
+.cabecalho-vitrine {
+  text-align: center;
+  margin-bottom: 26px;
+}
+
+.cabecalho-vitrine h2 {
+  font-size: 1.6rem;
+  color: var(--sgm-marrom-escuro);
+  margin-bottom: 6px;
+}
+
+.cabecalho-vitrine p {
+  color: var(--texto-suave);
+  font-size: 0.95rem;
+}
+
+.grade-modelos {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin-bottom: 36px;
+}
+
+.cartao-modelo {
+  background: var(--branco);
+  border: 2px solid var(--borda);
+  border-radius: 18px;
+  padding: 20px;
+  box-shadow: 0 6px 20px rgba(82, 40, 19, 0.06);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.16s ease;
+}
+
+.cartao-modelo.selecionado {
+  border-color: var(--sgm-dourado);
+  border-width: 3px;
+  background: linear-gradient(180deg, #FFFFFF 0%, #FFFDF5 100%);
+  box-shadow: 0 12px 30px rgba(255, 184, 25, 0.26);
+}
+
+.modelo-cabecalho {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.etiquetas-modelo {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+
+.etiqueta-bege {
+  background: var(--sgm-bege);
+  color: var(--sgm-marrom-escuro);
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 99px;
+}
+
+.etiqueta-dourada {
+  display: inline-block;
+  background: var(--sgm-dourado);
+  color: var(--sgm-marrom-escuro);
+  font-size: 0.74rem;
+  font-weight: 800;
+  padding: 4px 12px;
+  border-radius: 99px;
+  letter-spacing: 0.04em;
+}
+
+.modelo-cabecalho h3 {
+  font-size: 1.2rem;
+  color: var(--sgm-marrom-escuro);
+}
+
+.modelo-descricao {
+  font-size: 0.88rem;
+  color: var(--texto-suave);
+  margin-bottom: 14px;
+}
+
+.par-cores {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+@media (max-width: 680px) {
+  .par-cores {
+    grid-template-columns: 1fr;
+  }
+}
+
+.caixa-cor {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.rotulo-cor {
+  background: var(--sgm-bege);
+  color: var(--sgm-marrom-escuro);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-align: center;
+  padding: 5px 10px;
+  border-radius: 8px;
+}
+
+.quadro-foto {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--borda);
+  background: var(--mariano-azul);
+  position: relative;
+  cursor: pointer;
+}
+
+.quadro-foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.botao-zoom-canto {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  background: rgba(20, 20, 20, 0.75);
+  color: #FFFFFF;
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 99px;
+}
+
+.botao-escolher-modelo {
+  width: 100%;
+  padding: 13px 18px;
+  border-radius: 12px;
+  border: 2px solid var(--sgm-marrom);
+  background: var(--branco);
+  color: var(--sgm-marrom-escuro);
+  font-size: 0.98rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.botao-escolher-modelo:hover {
+  background: var(--sgm-bege);
+}
+
+.cartao-modelo.selecionado .botao-escolher-modelo {
+  background: var(--sgm-dourado);
+  border-color: var(--sgm-dourado-escuro);
+  color: var(--sgm-marrom-escuro);
+}
+
+/* ==========================================================================
+   URNA DE CONFIRMAÇÃO E COMPROVANTE DE VOTO
+   ========================================================================== */
+.cartao-urna,
+.cartao-comprovante {
+  background: var(--branco);
+  border: 2px solid var(--sgm-dourado);
+  border-radius: 20px;
+  padding: 28px 24px;
+  box-shadow: 0 12px 32px rgba(82, 40, 19, 0.1);
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.urna-topo {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.urna-topo h3 {
+  font-size: 1.4rem;
+  color: var(--sgm-marrom-escuro);
+  margin: 8px 0 4px;
+}
+
+.urna-topo p {
+  font-size: 0.9rem;
+  color: var(--texto-suave);
+}
+
+.resumo-escolha {
+  background: #FFFBEB;
+  border: 1.5px dashed var(--sgm-dourado-escuro);
+  border-radius: 12px;
+  padding: 14px;
+  margin-bottom: 18px;
+  text-align: center;
+  font-size: 0.92rem;
+}
+
+.resumo-escolha.vazio {
+  background: var(--sgm-fundo);
+  border-color: var(--borda);
+  color: var(--texto-suave);
+}
+
+.miniaturas-resumo {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+
+.miniaturas-resumo img {
+  max-width: 46%;
+  height: auto;
+  max-height: 72px;
+  object-fit: contain;
+  border-radius: 8px;
+  border: 1px solid var(--borda);
+}
+
+.campo-nome {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 18px;
+}
+
+.campo-nome label {
+  font-weight: 800;
+  font-size: 0.92rem;
+  color: var(--sgm-marrom-escuro);
+}
+
+.campo-nome input {
+  padding: 13px 14px;
+  font-size: 1rem;
+  border: 2px solid var(--borda);
+  border-radius: 10px;
+  font-family: inherit;
+}
+
+.campo-nome input:focus {
+  outline: none;
+  border-color: var(--sgm-marrom);
+  box-shadow: 0 0 0 3px rgba(255, 184, 25, 0.3);
+}
+
+.campo-nome small {
+  font-size: 0.78rem;
+  color: var(--texto-suave);
+}
+
+.alerta-erro {
+  background: #FEE2E2;
+  color: var(--erro);
+  border: 1px solid #FCA5A5;
+  padding: 11px 14px;
+  border-radius: 10px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+
+.botao-confirmar-voto {
+  width: 100%;
+  padding: 15px 20px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--sgm-marrom) 0%, var(--sgm-marrom-escuro) 100%);
+  color: var(--branco);
+  font-size: 1.05rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 8px 18px rgba(82, 40, 19, 0.25);
+  transition: opacity 0.16s ease, transform 0.16s ease;
+}
+
+.botao-confirmar-voto:hover {
+  transform: translateY(-1px);
+}
+
+.botao-confirmar-voto:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+/* Tela de comprovante pós-voto */
+.cartao-comprovante {
+  text-align: center;
+  margin-top: 12px;
+  margin-bottom: 24px;
+}
+
+.icone-sucesso {
+  font-size: 2.8rem;
+  margin-bottom: 8px;
+}
+
+.cartao-comprovante h2 {
+  color: var(--sgm-marrom-escuro);
+  margin: 10px 0 8px;
+}
+
+.caixa-suspense {
+  background: var(--sgm-bege);
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin: 18px 0 12px;
+  color: var(--sgm-marrom-escuro);
+  font-size: 0.9rem;
+}
+
+.data-comprovante {
+  color: var(--texto-suave);
+  font-size: 0.8rem;
+}
+
+/* Barra flutuante para celular */
+.barra-flutuante {
+  position: fixed;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--sgm-marrom-escuro);
+  color: var(--branco);
+  border: 2px solid var(--sgm-dourado);
+  border-radius: 99px;
+  padding: 9px 12px 9px 18px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+  z-index: 50;
+  max-width: 94vw;
+}
+
+.barra-flutuante span {
+  font-size: 0.84rem;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.botao-ir-urna {
+  background: var(--sgm-dourado);
+  color: var(--sgm-marrom-escuro);
+  font-weight: 800;
+  font-size: 0.82rem;
+  padding: 7px 14px;
+  border-radius: 99px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+/* Rodapé e Modal */
+.rodape-sgm {
+  text-align: center;
+  padding: 26px 16px 18px;
+  color: var(--texto-suave);
+  font-size: 0.84rem;
+}
+
+.botao-admin-discreto {
+  margin-top: 12px;
+  background: transparent;
+  border: 1px solid var(--borda);
+  color: var(--texto-suave);
+  padding: 5px 12px;
+  border-radius: 99px;
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(18, 16, 15, 0.78);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+  z-index: 100;
+}
+
+.modal-conteudo {
+  background: var(--branco);
+  border-radius: 16px;
+  max-width: 920px;
+  width: 100%;
+  max-height: 92vh;
+  overflow-y: auto;
+  border-top: 5px solid var(--sgm-dourado);
+}
+
+.modal-topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--borda);
+  position: sticky;
+  top: 0;
+  background: var(--branco);
+  z-index: 10;
+}
+
+.modal-topo h3 {
+  font-size: 1rem;
+  color: var(--sgm-marrom-escuro);
+}
+
+.botao-fechar-modal {
+  background: var(--sgm-fundo);
+  border: 1px solid var(--borda);
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  font-size: 1.1rem;
+  cursor: pointer;
+  color: var(--sgm-marrom-escuro);
+  flex-shrink: 0;
+}
+
+@media (max-width: 520px) {
+  .capa-hero {
+    padding: 28px 14px 36px;
+  }
+  .cartao-padroeira {
+    padding: 18px 16px;
+  }
+  .cartao-modelo {
+    padding: 15px 13px;
+  }
+  .cartao-urna,
+  .cartao-comprovante {
+    padding: 22px 16px;
+  }
+}
+
+.modal-corpo {
+  padding: 16px 18px 22px;
+}
+
+/* Barras de Revelação Oficial */
+.linha-resultado {
+  margin-bottom: 14px;
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--sgm-fundo);
+  border: 1px solid var(--borda);
+}
+
+.linha-resultado.campeao {
+  background: #FFFBEB;
+  border: 2px solid var(--sgm-dourado);
+}
+
+.barra-fundo-revelacao {
+  height: 12px;
+  background: var(--sgm-bege);
+  border-radius: 99px;
+  overflow: hidden;
+  margin-top: 6px;
+}
+
+.barra-preenchida-revelacao {
+  height: 100%;
+  background: linear-gradient(90deg, var(--sgm-marrom), var(--sgm-dourado));
+}
