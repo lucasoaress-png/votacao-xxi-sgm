@@ -3,9 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
   <title>Votação Oficial ED — Camisetas XXI SGM 2027 | Paróquia São Judas Tadeu</title>
   <meta name="description" content="Votação secreta da Equipe Dirigente para escolha do modelo oficial de camiseta do XXI Encontro do Segue-me — Paróquia São Judas Tadeu (Padroeira: Nossa Senhora Aparecida)." />
-  <link rel="stylesheet" href="./estilos.css?v=6" />
+  <link rel="stylesheet" href="./estilos.css?v=7" />
 </head>
 <body>
   <!-- Aviso automático exibido apenas enquanto a planilha ainda não foi conectada (Modo Teste Local) -->
@@ -92,6 +95,24 @@
         <p>Para não influenciar nenhum membro da Equipe Dirigente, o placar permanece fechado e será revelado pela Pasta de Finanças na nossa reunião!</p>
       </div>
       <small id="dataHoraComprovante" class="data-comprovante"></small>
+
+      <div style="margin-top:18px;display:flex;flex-direction:column;gap:10px;align-items:center;">
+        <button id="btnReverCatalogo" type="button" class="botao-escolher-modelo" style="max-width:340px;padding:10px 16px;font-size:0.88rem;">
+          👀 Rever fotos dos 6 Modelos (Somente visualização)
+        </button>
+        <button id="btnReabrirComAutorizacao" type="button" class="botao-admin-discreto" style="margin-top:2px;">
+          Pediu para a Pasta de Finanças apagar seu voto na planilha para corrigir? Toque aqui
+        </button>
+      </div>
+    </section>
+
+    <!-- Catálogo somente leitura para quem já votou poder rever as fotos -->
+    <section id="blocoCatalogoSomenteLeitura" class="oculto" style="margin-top:20px;">
+      <div class="cabecalho-vitrine">
+        <h2>Catálogo dos 6 Modelos (Consulta)</h2>
+        <p>Seu voto secreto já está salvo. Toque em qualquer imagem abaixo se quiser ampliar novamente.</p>
+      </div>
+      <div id="listaModelosConsulta" class="grade-modelos"></div>
     </section>
 
     <!-- VITRINE DOS 5 MODELOS + URNA DE VOTAÇÃO -->
@@ -175,7 +196,7 @@
     </div>
   </div>
 
-  <script src="./config.js?v=6"></script>
-  <script src="./votacao.js?v=6"></script>
+  <script src="./config.js?v=7"></script>
+  <script src="./votacao.js?v=7"></script>
 </body>
 </html>

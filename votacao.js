@@ -10,7 +10,9 @@
  * 4. Mantém o voto 100% secreto (não mostra placar parcial para os votantes).
  */
 
-const CHAVE_STORAGE_VOTO = 'sgm2027_sjt_voto_ed_registrado';
+// Nova chave da rodada oficial com os 6 modelos (destrava automaticamente celulares da rodada anterior de 5 modelos!)
+const CHAVE_STORAGE_VOTO_ANTIGA = 'sgm2027_sjt_voto_ed_registrado';
+const CHAVE_STORAGE_VOTO = 'sgm2027_sjt_voto_ed_rodada_6modelos';
 const CHAVE_STORAGE_TESTES = 'sgm2027_sjt_votos_teste_local';
 
 let modeloSelecionado = null;
@@ -69,7 +71,31 @@ function iniciarSiteVotacao() {
   document.getElementById('btnAbrirRevelacao').addEventListener('click', abrirPainelRevelacao);
   document.getElementById('formVotoSecreto').addEventListener('submit', enviarVotoSecreto);
 
-  // Verifica se este celular/computador já registrou seu voto único
+  // Botão para quem já votou conseguir rever as fotos dos 6 modelos sem destravar voto duplo
+  const btnRever = document.getElementById('btnReverCatalogo');
+  if (btnRever) {
+    btnRever.addEventListener('click', alternarCatalogoSomenteLeitura);
+  }
+
+  // Caso a Pasta de Finanças apague a linha de alguém na planilha para permitir correção,
+  // este botão libera a tela do celular (a Planilha continua bloqueando se a linha não tiver sido apagada!)
+  const btnReabrir = document.getElementById('btnReabrirComAutorizacao');
+  if (btnReabrir) {
+    btnReabrir.addEventListener('click', () => {
+      const ok = confirm(
+        'Atenção: você só conseguirá enviar um novo voto se a Pasta de Finanças já tiver apagado o seu voto anterior lá na Planilha Oficial.\n\nDeseja voltar para a tela de votação?'
+      );
+      if (ok) {
+        localStorage.removeItem(CHAVE_STORAGE_VOTO);
+        window.location.reload();
+      }
+    });
+  }
+
+  // Limpa automaticamente a trava antiga de quando só existiam 5 modelos
+  localStorage.removeItem(CHAVE_STORAGE_VOTO_ANTIGA);
+
+  // Verifica se este celular/computador já registrou seu voto único nesta rodada dos 6 modelos
   const comprovanteSalvo = localStorage.getItem(CHAVE_STORAGE_VOTO);
   if (comprovanteSalvo) {
     try {
@@ -275,6 +301,49 @@ function mostrarTelaComprovante(nome, dataHora) {
   document.getElementById('telaJaVotou').classList.remove('oculto');
 }
 
+function alternarCatalogoSomenteLeitura() {
+  const bloco = document.getElementById('blocoCatalogoSomenteLeitura');
+  const btn = document.getElementById('btnReverCatalogo');
+  const ocultoAgora = bloco.classList.toggle('oculto');
+  btn.textContent = ocultoAgora
+    ? '👀 Rever fotos dos 6 Modelos (Somente visualização)'
+    : '🔼 Ocultar Catálogo de Consulta';
+
+  if (!ocultoAgora) {
+    document.getElementById('listaModelosConsulta').innerHTML = CONFIG_VOTACAO.MODELOS.map((m) => `
+      <article class="cartao-modelo">
+        <div class="modelo-cabecalho">
+          <div>
+            <div class="etiquetas-modelo">
+              <span class="etiqueta-dourada">OPÇÃO ${m.numero}</span>
+              <span class="etiqueta-bege">🎨 2 Cores: ${escaparHtml(m.duplaCores)}</span>
+              <span class="etiqueta-bege">🧵 ${escaparHtml(CONFIG_VOTACAO.TECIDO)}</span>
+            </div>
+            <h3>${escaparHtml(m.titulo)}</h3>
+          </div>
+        </div>
+        <p class="modelo-descricao">${escaparHtml(m.descricao)}</p>
+        <div class="par-cores">
+          <div class="caixa-cor">
+            <div class="rotulo-cor">${escaparHtml(m.cor1Rotulo)}</div>
+            <div class="quadro-foto" onclick="ampliarModelo(${m.numero}, 1)">
+              <img src="${escaparHtml(m.cor1Imagem)}" alt="${escaparHtml(m.cor1Rotulo)}" loading="lazy" />
+              <span class="botao-zoom-canto">🔍 Toque para ampliar</span>
+            </div>
+          </div>
+          <div class="caixa-cor">
+            <div class="rotulo-cor">${escaparHtml(m.cor2Rotulo)}</div>
+            <div class="quadro-foto" onclick="ampliarModelo(${m.numero}, 2)">
+              <img src="${escaparHtml(m.cor2Imagem)}" alt="${escaparHtml(m.cor2Rotulo)}" loading="lazy" />
+              <span class="botao-zoom-canto">🔍 Toque para ampliar</span>
+            </div>
+          </div>
+        </div>
+      </article>
+    `).join('');
+  }
+}
+
 /* ==========================================================================
    4. MODAL DE ZOOM DAS CAMISETAS E REVELAÇÃO OFICIAL (PASTA DE FINANÇAS)
    ========================================================================== */
@@ -304,11 +373,13 @@ function ampliarModelo(numero, corDestaque = 1) {
       <img src="${escaparHtml(img1)}" alt="${escaparHtml(rot1)}" style="width:100%;border-radius:12px;background:#162B4D;margin-bottom:14px;" />
       <div style="font-weight:700;color:var(--sgm-marrom-escuro);margin-bottom:6px;">${escaparHtml(rot2)}</div>
       <img src="${escaparHtml(img2)}" alt="${escaparHtml(rot2)}" style="width:100%;border-radius:12px;background:#162B4D;" />
-      <div style="margin-top:16px;">
-        <button type="button" class="botao-escolher-modelo" onclick="selecionarModelo(${m.numero}); fecharModal();">
-          ✅ Escolher o Modelo ${m.numero} (${escaparHtml(m.duplaCores)})
-        </button>
-      </div>
+      ${!localStorage.getItem(CHAVE_STORAGE_VOTO) ? `
+        <div style="margin-top:16px;">
+          <button type="button" class="botao-escolher-modelo" onclick="selecionarModelo(${m.numero}); fecharModal();">
+            ✅ Escolher o Modelo ${m.numero} (${escaparHtml(m.duplaCores)})
+          </button>
+        </div>
+      ` : ''}
     </div>
   `);
 }
