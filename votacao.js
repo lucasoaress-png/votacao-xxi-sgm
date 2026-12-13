@@ -154,7 +154,7 @@ function atualizarResumoUrna() {
   const caixa = document.getElementById('resumoEscolhaUrna');
   if (!modeloSelecionado) {
     caixa.className = 'resumo-escolha vazio';
-    caixa.innerHTML = '👆 Toque em <strong>"Escolher o Modelo"</strong> em um dos 5 cartões acima primeiro.';
+    caixa.innerHTML = '👆 Toque em <strong>"Escolher o Modelo"</strong> em um dos 6 cartões acima primeiro.';
     return;
   }
 
@@ -193,7 +193,7 @@ async function enviarVotoSecreto(evento) {
   exibirErroUrna('');
 
   if (!modeloSelecionado) {
-    exibirErroUrna('Por favor, selecione um dos 5 modelos de camiseta acima antes de confirmar!');
+    exibirErroUrna('Por favor, selecione um dos 6 modelos de camiseta acima antes de confirmar!');
     return;
   }
 

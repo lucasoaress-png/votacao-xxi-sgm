@@ -75,6 +75,17 @@ const CONFIG_VOTACAO = {
       cor1Imagem: "./assets/imagens/modelo-5-cor-a-branca.jpg",
       cor2Rotulo: "Cor 2: Azul-Marinho (Selo Branco)",
       cor2Imagem: "./assets/imagens/modelo-5-cor-b-marinho.jpg"
+    },
+    {
+      id: "Modelo 6 - Milagre dos Pescadores (Branca + Azul-Marinho)",
+      numero: 6,
+      titulo: "Modelo 6 — Minimalista Milagre dos Pescadores",
+      duplaCores: "Branca + Azul-Marinho",
+      descricao: "Frente minimalista com Nossa Senhora Aparecida e 'XXI SGM' no peito; costas com o encontro da imagem pelos três pescadores, 'Nossa Senhora Aparecida, Rogai por nós.' e símbolo oficial na nuca.",
+      cor1Rotulo: "Cor 1: Branca (Traço Azul-Marinho)",
+      cor1Imagem: "./assets/imagens/modelo-6-cor-a-branca.jpg",
+      cor2Rotulo: "Cor 2: Azul-Marinho (Traço Branco)",
+      cor2Imagem: "./assets/imagens/modelo-6-cor-b-marinho.jpg"
     }
   ]
 };
